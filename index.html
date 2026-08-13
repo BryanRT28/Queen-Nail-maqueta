@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html class="scroll-smooth overflow-x-hidden" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>Queen Nail | Salón de Uñas en Los Olivos</title>
+
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b10e6b",
+                        "primary-hover": "#8c0053",
+                        "primary-fixed": "#ffd9e4",
+                        "secondary": "#635c61",
+                        "tertiary": "#a2325a",
+                        "background": "#FDF2F8",
+                        "surface": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface": "#121c2a",
+                        "on-surface-variant": "#574048",
+                        "outline-variant": "#debec8"
+                    },
+                    fontFamily: {
+                        headline: ["Playfair Display", "serif"],
+                        body: ["Manrope", "sans-serif"]
+                    },
+                    boxShadow: {
+                        "soft": "0 24px 48px -12px rgba(131, 24, 67, 0.08)",
+                        "ambient": "0 10px 40px -10px rgba(131, 24, 67, 0.08)"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #FDF2F8;
+            color: #121c2a;
+        }
+        h1, h2, h3, h4, .font-headline {
+            font-family: 'Playfair Display', serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        .shimmer-hover {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+        }
+        .shimmer-hover:hover::after {
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            100% { left: 200%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary-fixed selection:text-primary overflow-x-hidden">
+
+<!-- Botón Flotante WhatsApp -->
+<a href="https://wa.me/51933778722?text=Hola%20Queen%20Nail,%20deseo%20agendar%20una%20cita." 
+   target="_blank" 
+   aria-label="Contactar por WhatsApp" 
+   class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center">
+    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.183-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.765-5.77zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/>
+    </svg>
+</a>
+
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full max-w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300">
+    <div class="flex justify-between items-center px-4 sm:px-6 md:px-12 py-3 w-full max-w-7xl mx-auto">
+        <!-- Logo + Nombre -->
+        <a class="flex items-center gap-2.5 shrink min-w-0" href="#inicio">
+            <div class="w-16 h-16 md:w-16 md:h-16 rounded-full overflow-hidden flex items-center justify-center bg-primary-fixed border border-primary/20 shrink-0">
+                <img src="img/logo.jpg" alt="Queen Nail Logo" class="w-full h-full object-cover" />
+            </div>
+            <span class="font-headline font-bold text-lg md:text-2xl text-primary leading-none truncate">Queen Nail</span>
+        </a>
+
+        <!-- Menú Escritorio -->
+        <nav class="hidden md:flex items-center gap-8 font-body text-sm font-semibold text-on-surface-variant">
+            <a class="hover:text-primary transition-colors" href="#servicios">Servicios</a>
+            <a class="hover:text-primary transition-colors" href="#galeria">Galería</a>
+            <a class="hover:text-primary transition-colors" href="#reserva">Reservas</a>
+            <a class="hover:text-primary transition-colors" href="#ubicacion">Ubicación</a>
+        </nav>
+
+        <!-- CTA Escritorio -->
+        <div class="hidden md:flex items-center">
+            <a href="https://wa.me/51933778722?text=Hola%20Queen%20Nail,%20deseo%20agendar%20una%20cita." target="_blank" class="bg-primary text-white font-body text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full hover:bg-primary-hover transition-all shimmer-hover shadow-md">
+                Agendar Cita
+            </a>
+        </div>
+
+        <!-- Botón Menú Móvil con SVG -->
+        <button id="menu-btn" aria-label="Abrir Menú" class="md:hidden text-primary w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 shrink-0 focus:outline-none ml-2">
+            <svg id="menu-svg" class="w-6 h-6 fill-current text-primary" viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Dropdown Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-outline-variant px-6 py-6 flex-col space-y-4 shadow-xl w-full">
+        <a class="font-bold text-primary mobile-link" href="#inicio">Inicio</a>
+        <a class="font-bold text-on-surface-variant hover:text-primary mobile-link" href="#servicios">Servicios</a>
+        <a class="font-bold text-on-surface-variant hover:text-primary mobile-link" href="#galeria">Galería</a>
+        <a class="font-bold text-on-surface-variant hover:text-primary mobile-link" href="#reserva">Reservas</a>
+        <a class="font-bold text-on-surface-variant hover:text-primary mobile-link" href="#ubicacion">Ubicación</a>
+        <a class="inline-block w-full text-center bg-[#25D366] text-white font-bold py-3 rounded-full shadow" href="https://wa.me/51933778722">
+            WhatsApp Directo
+        </a>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="w-full max-w-full overflow-x-hidden">
+
+<!-- 1. HERO SECTION -->
+<section class="relative w-full max-w-full min-h-screen flex flex-col items-center justify-center text-center overflow-hidden pt-20" id="inicio">
+    <div class="absolute inset-0 z-0 w-full h-full">
+        <picture class="w-full h-full block">
+            <source media="(max-width: 767px)" srcset="img/hero.jpg">
+            <img src="img/hero.jpg" alt="Fondo Queen Nail" class="w-full h-full object-cover object-center" />
+        </picture>
+        <div class="absolute inset-0 bg-background/60"></div>
+    </div>
+
+    <div class="w-full max-w-3xl mx-auto px-6 md:px-12 z-10 space-y-6 relative py-12" data-aos="fade-up">
+        <h1 class="font-headline text-3xl sm:text-5xl md:text-6xl text-on-surface font-bold leading-tight">
+            Uñas Majestuosas para Cada Reina
+        </h1>
+        <p class="font-body text-sm sm:text-lg text-on-surface-variant max-w-2xl mx-auto">
+            Vive la experiencia del trato real. Precisión, glamour y cuidado meticuloso para tus manos y pies. Eleva tu día a día con un toque de lujo.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <a class="w-full sm:w-auto bg-primary text-white font-body text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-full shimmer-hover transition-transform hover:scale-95 shadow-lg shadow-primary/20" href="#servicios">
+                Explorar Servicios
+            </a>
+            <a class="w-full sm:w-auto bg-transparent border border-tertiary text-tertiary font-body text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-full hover:bg-tertiary/5 transition-colors" href="https://wa.me/51933778722?text=Hola%20Queen%20Nail,%20deseo%20agendar%20una%20cita." target="_blank">
+                Agendar Cita
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 2. SECCIÓN EL TRATO REAL -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20" id="about">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1 relative" data-aos="fade-right">
+            <div class="aspect-[4/5] rounded-3xl overflow-hidden soft-shadow relative z-10 border border-[#FCE7F3]">
+                <img class="w-full h-full object-cover" alt="Interior Salón Queen Nail" src="https://placehold.co/600x750/ffd1dc/b10e6b?text=Imagen"/>
+            </div>
+            <div class="absolute -bottom-6 -right-6 w-2/3 aspect-square rounded-2xl overflow-hidden soft-shadow border border-[#FCE7F3] z-20">
+                <img class="w-full h-full object-cover" alt="Manicura Detallada Queen Nail" src="https://placehold.co/400x400/ffb0cd/b10e6b?text=Imagen"/>
+            </div>
+        </div>
+
+        <div class="order-1 md:order-2 space-y-6" data-aos="fade-left">
+            <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary">El Trato Real</h2>
+            <p class="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                En Queen Nail creemos que el autocuidado es un ritual majestuoso. Nuestras especialistas combinan el dominio técnico con una estética sofisticada para transformar tu cuidado de uñas en toda una declaración de estilo.
+            </p>
+            <p class="font-body text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                Visita nuestro espacio diseñado para brindarte un momento de pura indulgencia y elegancia. Priorizamos la higiene, la precisión y tu máxima comodidad.
+            </p>
+            <div>
+                <a class="inline-flex items-center text-tertiary font-body text-xs font-bold uppercase tracking-wider hover:text-primary transition-colors group" href="https://wa.me/51933778722?text=Hola%20Queen%20Nail,%20deseo%20más%20información." target="_blank">
+                    <span>Conoce Más</span>
+                    <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform text-sm">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. SERVICIOS DESTACADOS (BENTO GRID) -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20" id="destacados">
+    <div class="text-center mb-12 space-y-3" data-aos="fade-up">
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-on-surface">Servicios Destacados</h2>
+        <p class="font-body text-sm text-on-surface-variant max-w-xl mx-auto">
+            Experiencias diseñadas para tus manos y pies, brindadas con una precisión inigualable.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-[300px]">
+        <div class="md:col-span-2 md:row-span-2 rounded-3xl bg-surface soft-shadow border border-[#FCE7F3] overflow-hidden group flex flex-col relative" data-aos="fade-up" data-aos-delay="100">
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors z-10"></div>
+            <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Uñas Acrílicas Esculpidas" src="https://placehold.co/800x800/ffd1dc/b10e6b?text=Imagen"/>
+            <div class="relative z-20 mt-auto p-8 bg-gradient-to-t from-black/80 via-black/40 to-transparent w-full space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-primary-fixed text-primary font-body text-[10px] font-bold uppercase tracking-wider">Insignia</span>
+                <h3 class="font-headline text-2xl md:text-3xl text-white font-bold">Esculpido Acrílico</h3>
+                <p class="font-body text-xs sm:text-sm text-white/90">Extensiones impecables adaptadas al largo y forma que prefieras.</p>
+            </div>
+        </div>
+
+        <div class="rounded-3xl bg-surface soft-shadow border border-[#FCE7F3] overflow-hidden flex flex-col group relative" data-aos="fade-up" data-aos-delay="200">
+            <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80" alt="Soft Gel Overlay" src="https://placehold.co/600x400/ffb0cd/b10e6b?text=Imagen"/>
+            <div class="relative z-20 mt-auto p-6 bg-surface/90 backdrop-blur-md space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-body text-[10px] font-bold uppercase tracking-wider">Tendencia</span>
+                <h3 class="font-headline text-lg font-bold text-primary">Soft Gel Overlay</h3>
+                <p class="font-body text-xs text-on-surface-variant">Protección duradera, flexible y de aspecto natural.</p>
+            </div>
+        </div>
+
+        <div class="rounded-3xl bg-surface soft-shadow border border-[#FCE7F3] overflow-hidden flex flex-col group relative" data-aos="fade-up" data-aos-delay="300">
+            <img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80" alt="Pedicure Spa" src="https://placehold.co/600x400/f8e1e7/b10e6b?text=Imagen"/>
+            <div class="relative z-20 mt-auto p-6 bg-surface/90 backdrop-blur-md space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-primary-fixed text-primary font-body text-[10px] font-bold uppercase tracking-wider">Relajación</span>
+                <h3 class="font-headline text-lg font-bold text-primary">Pedicure Spa</h3>
+                <p class="font-body text-xs text-on-surface-variant">Incluye exfoliación, hidratación y gel semipermanente.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. CATÁLOGO DE SERVICIOS COMPLETO -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20" id="servicios">
+    <div class="text-center mb-16 space-y-3" data-aos="fade-up">
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary">Nuestros Servicios</h2>
+        <p class="font-body text-sm text-on-surface-variant max-w-2xl mx-auto">
+            Disfruta de nuestros servicios premium de manicura y pedicura con atención al detalle y acabado impecable.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <article class="bg-surface rounded-3xl overflow-hidden soft-shadow border border-[#FCE7F3] flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+            <div>
+                <div class="h-64 md:h-72 w-full overflow-hidden relative">
+                    <img alt="Uñas Acrílicas" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" src="https://placehold.co/600x400/ffd1dc/b10e6b?text=Imagen"/>
+                    <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full font-body text-xs font-bold uppercase tracking-wider shadow">
+                        S/ 49.99
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <span class="bg-[#FCE7F3] text-primary px-3 py-1 rounded-full font-body text-[10px] font-bold uppercase tracking-wider inline-block">Acrílicas</span>
+                    <h3 class="font-headline text-2xl font-bold text-on-surface">Uñas Acrílicas</h3>
+                    <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                        Uñas acrílicas elegantes y duraderas. Incluye diseño personalizado, punta cuadrada o almendra y largo hasta número 4.
+                    </p>
+                    <ul class="font-body text-xs text-on-surface space-y-2 pt-2 border-t border-[#FCE7F3]">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Cualquier diseño a elegir</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Punta cuadrada o almendra</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Hasta largo N° 4 + Finish Gel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-8 pt-0">
+                <a href="https://wa.me/51933778722?text=Hola,%20deseo%20agendar%20U%C3%B1as%20Acr%C3%ADlicas." target="_blank" class="block w-full text-center bg-primary text-white rounded-full py-4 font-body text-xs font-bold uppercase tracking-wider shimmer-hover hover:bg-primary-hover transition-colors shadow-md">
+                    Agendar Cita
+                </a>
+            </div>
+        </article>
+
+        <article class="bg-surface rounded-3xl overflow-hidden soft-shadow border border-[#FCE7F3] flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+            <div>
+                <div class="h-64 md:h-72 w-full overflow-hidden relative">
+                    <img alt="Uñas Soft Gel" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" src="https://placehold.co/600x400/ffb0cd/b10e6b?text=Imagen"/>
+                    <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full font-body text-xs font-bold uppercase tracking-wider shadow">
+                        S/ 50.00
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <span class="bg-[#FCE7F3] text-primary px-3 py-1 rounded-full font-body text-[10px] font-bold uppercase tracking-wider inline-block">Soft Gel</span>
+                    <h3 class="font-headline text-2xl font-bold text-on-surface">Uñas Soft Gel</h3>
+                    <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                        Extensiones livianas y flexibles para un acabado natural. Incluye decoración con pedrería, relieves 3D o flores.
+                    </p>
+                    <ul class="font-body text-xs text-on-surface space-y-2 pt-2 border-t border-[#FCE7F3]">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Pedrería, relieves y dijes incluidos</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Punta almendra o cuadrada</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Hasta largo N° 5</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-8 pt-0">
+                <a href="https://wa.me/51933778722?text=Hola,%20deseo%20agendar%20U%C3%B1as%20Soft%20Gel." target="_blank" class="block w-full text-center bg-primary text-white rounded-full py-4 font-body text-xs font-bold uppercase tracking-wider shimmer-hover hover:bg-primary-hover transition-colors shadow-md">
+                    Agendar Cita
+                </a>
+            </div>
+        </article>
+
+        <article class="bg-surface rounded-3xl overflow-hidden soft-shadow border border-[#FCE7F3] flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+            <div>
+                <div class="h-64 md:h-72 w-full overflow-hidden relative">
+                    <img alt="Uñas Rubber" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" src="https://placehold.co/600x400/f8e1e7/b10e6b?text=Imagen"/>
+                    <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full font-body text-xs font-bold uppercase tracking-wider shadow">
+                        S/ 50.00
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <span class="bg-[#FCE7F3] text-primary px-3 py-1 rounded-full font-body text-[10px] font-bold uppercase tracking-wider inline-block">Base Rubber</span>
+                    <h3 class="font-headline text-2xl font-bold text-on-surface">Base Rubber</h3>
+                    <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                        Refuerzo nivelador para proteger y nivelar la uña natural, promoviendo el crecimiento y aportando resistencia.
+                    </p>
+                    <ul class="font-body text-xs text-on-surface space-y-2 pt-2 border-t border-[#FCE7F3]">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Refuerzo de uña natural</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Acabado brillante e impecable</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Alta durabilidad</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-8 pt-0">
+                <a href="https://wa.me/51933778722?text=Hola,%20deseo%20agendar%20Base%20Rubber." target="_blank" class="block w-full text-center bg-primary text-white rounded-full py-4 font-body text-xs font-bold uppercase tracking-wider shimmer-hover hover:bg-primary-hover transition-colors shadow-md">
+                    Agendar Cita
+                </a>
+            </div>
+        </article>
+
+        <article class="bg-surface rounded-3xl overflow-hidden soft-shadow border border-[#FCE7F3] flex flex-col justify-between" data-aos="fade-up" data-aos-delay="400">
+            <div>
+                <div class="h-64 md:h-72 w-full overflow-hidden relative">
+                    <img alt="Pedicure Spa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" src="https://placehold.co/600x400/ffd1dc/b10e6b?text=Imagen"/>
+                    <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full font-body text-xs font-bold uppercase tracking-wider shadow">
+                        S/ 40.00
+                    </div>
+                </div>
+                <div class="p-8 space-y-4">
+                    <span class="bg-[#FCE7F3] text-primary px-3 py-1 rounded-full font-body text-[10px] font-bold uppercase tracking-wider inline-block">Spa</span>
+                    <h3 class="font-headline text-2xl font-bold text-on-surface">Spa Pedicure</h3>
+                    <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                        Tratamiento renovador y relajante para tus pies. Incluye limpieza, exfoliación e hidratación profunda.
+                    </p>
+                    <ul class="font-body text-xs text-on-surface space-y-2 pt-2 border-t border-[#FCE7F3]">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Sales efervescentes y exfoliación</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Paleteo, limpieza y gel semipermanente</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">check_circle</span> Top Finish e hidratación final</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="p-8 pt-0">
+                <a href="https://wa.me/51933778722?text=Hola,%20deseo%20agendar%20Pedicure%20Spa." target="_blank" class="block w-full text-center bg-primary text-white rounded-full py-4 font-body text-xs font-bold uppercase tracking-wider shimmer-hover hover:bg-primary-hover transition-colors shadow-md">
+                    Agendar Cita
+                </a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<!-- 5. GALERÍA DE DISEÑOS -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20" id="galeria">
+    <div class="text-center mb-12 space-y-3" data-aos="fade-up">
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary">Nuestras Obras de Arte</h2>
+        <p class="font-body text-sm text-on-surface-variant max-w-2xl mx-auto">
+            Explora nuestra galería de arte en uñas. Encuentra la inspiración perfecta para tu próxima cita.
+        </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-12" id="gallery-filters" data-aos="fade-up" data-aos-delay="100">
+        <button data-filter="all" class="filter-btn active bg-primary text-white font-body text-xs font-bold uppercase px-6 py-2 rounded-full shadow-sm transition-all">Todos</button>
+        <button data-filter="glamour" class="filter-btn bg-surface text-primary font-body text-xs font-bold uppercase px-6 py-2 rounded-full border border-outline-variant hover:bg-primary hover:text-white transition-all">Glamour</button>
+        <button data-filter="minimalist" class="filter-btn bg-surface text-primary font-body text-xs font-bold uppercase px-6 py-2 rounded-full border border-outline-variant hover:bg-primary hover:text-white transition-all">Minimalista</button>
+        <button data-filter="floral" class="filter-btn bg-surface text-primary font-body text-xs font-bold uppercase px-6 py-2 rounded-full border border-outline-variant hover:bg-primary hover:text-white transition-all">Floral</button>
+        <button data-filter="seasonal" class="filter-btn bg-surface text-primary font-body text-xs font-bold uppercase px-6 py-2 rounded-full border border-outline-variant hover:bg-primary hover:text-white transition-all">Temporada</button>
+    </div>
+
+    <div class="masonry-grid" id="gallery-items">
+        <div class="masonry-item gallery-card glamour relative group rounded-2xl overflow-hidden bg-surface soft-shadow border border-outline-variant cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+            <img class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" alt="Regal Heart" src="https://placehold.co/600x750/ffd1dc/b10e6b?text=Imagen"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex items-end">
+                <div>
+                    <h3 class="font-headline text-lg font-bold text-white">Corazón Real</h3>
+                    <p class="font-body text-xs text-primary-fixed uppercase tracking-wider">Glamour</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="masonry-item gallery-card minimalist relative group rounded-2xl overflow-hidden bg-surface soft-shadow border border-outline-variant cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+            <img class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" alt="Micro French" src="https://placehold.co/600x600/ffb0cd/b10e6b?text=Imagen"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex items-end">
+                <div>
+                    <h3 class="font-headline text-lg font-bold text-white">Micro French</h3>
+                    <p class="font-body text-xs text-primary-fixed uppercase tracking-wider">Minimalista</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="masonry-item gallery-card floral relative group rounded-2xl overflow-hidden bg-surface soft-shadow border border-outline-variant cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+            <img class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" alt="Spring Daisies" src="https://placehold.co/600x800/f8e1e7/b10e6b?text=Imagen"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex items-end">
+                <div>
+                    <h3 class="font-headline text-lg font-bold text-white">Margaritas de Primavera</h3>
+                    <p class="font-body text-xs text-primary-fixed uppercase tracking-wider">Floral</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="masonry-item gallery-card glamour relative group rounded-2xl overflow-hidden bg-surface soft-shadow border border-outline-variant cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+            <img class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" alt="Midnight Ombre" src="https://placehold.co/600x700/ffd1dc/b10e6b?text=Imagen"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex items-end">
+                <div>
+                    <h3 class="font-headline text-lg font-bold text-white">Ombré Nocturno</h3>
+                    <p class="font-body text-xs text-primary-fixed uppercase tracking-wider">Glamour</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="masonry-item gallery-card seasonal relative group rounded-2xl overflow-hidden bg-surface shadow-soft border border-outline-variant cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+            <img class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700" alt="Frost Queen" src="https://placehold.co/600x650/ffb0cd/b10e6b?text=Imagen"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-6 flex items-end">
+                <div>
+                    <h3 class="font-headline text-lg font-bold text-white">Reina de Escarcha</h3>
+                    <p class="font-body text-xs text-primary-fixed uppercase tracking-wider">Temporada</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. INSTRUCCIONES DE RESERVA Y MEDIOS DE PAGO -->
+<section class="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-20" id="reserva">
+    <div class="text-center mb-16 space-y-3" data-aos="fade-up">
+        <h2 class="font-headline text-3xl sm:text-4xl font-bold text-primary">Reserva Tu Cita</h2>
+        <p class="font-body text-sm text-on-surface-variant max-w-xl mx-auto">
+            Sigue estos pasos para agendar tu cita y disfrutar de una experiencia de lujo en Queen Nail.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+        <div class="lg:col-span-7 bg-surface rounded-3xl p-8 md:p-12 soft-shadow border border-[#FCE7F3] space-y-8" data-aos="fade-right">
+            <h3 class="font-headline text-2xl font-bold text-primary flex items-center gap-3">
+                <span class="material-symbols-outlined text-3xl">calendar_month</span>
+                <span>¿Cómo agendar tu cita?</span>
+            </h3>
+
+            <ol class="space-y-6 font-body text-xs sm:text-sm text-on-surface">
+                <li class="flex gap-4 items-start">
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary-fixed text-primary font-bold text-xs flex items-center justify-center">1</span>
+                    <p class="pt-0.5">Indicar el servicio que desea realizarse adjuntando la imagen del diseño deseado.</p>
+                </li>
+                <li class="flex gap-4 items-start">
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary-fixed text-primary font-bold text-xs flex items-center justify-center">2</span>
+                    <p class="pt-0.5">Indicar el día preferido para enviarte los horarios disponibles.</p>
+                </li>
+                <li class="flex gap-4 items-start">
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary-fixed text-primary font-bold text-xs flex items-center justify-center">3</span>
+                    <div>
+                        <p class="mb-1">Para agendar tu cita se necesita un anticipo de <strong>S/20.00 soles</strong> al <strong>994439620</strong> (Yape o Plin).</p>
+                        <p class="text-on-surface-variant text-xs">Este monto se descontará al finalizar el servicio. Luego mandar captura con nombre.</p>
+                    </div>
+                </li>
+                <li class="flex gap-4 items-start">
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary-fixed text-primary font-bold text-xs flex items-center justify-center">4</span>
+                    <p class="pt-0.5">El tiempo de tolerancia es de <strong>15 minutos</strong>. Pasado ese tiempo se cancelará la cita sin reembolso.</p>
+                </li>
+                <li class="flex gap-4 items-start">
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary-fixed text-primary font-bold text-xs flex items-center justify-center">5</span>
+                    <p class="pt-0.5">Es importante venir con las uñas libres (sin acrílico, Rubber o esmalte). En caso contrario se cobrará <strong>S/15.00 soles</strong> por retiro.</p>
+                </li>
+                <li class="flex gap-4 items-start">
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary-fixed text-primary font-bold text-xs flex items-center justify-center">6</span>
+                    <p class="pt-0.5">No realizo retoque de trabajos ajenos.</p>
+                </li>
+            </ol>
+
+            <div class="pt-4 text-center">
+                <a href="https://wa.me/51933778722?text=Hola%20Queen%20Nail,%20deseo%20agendar%20una%20cita." target="_blank" class="inline-flex items-center gap-2 bg-[#25D366] text-white font-body text-xs font-bold uppercase tracking-wider px-8 py-4 rounded-full hover:opacity-90 transition-opacity shadow-md">
+                    <span class="material-symbols-outlined text-base">chat</span>
+                    <span>Agendar por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-8" data-aos="fade-left">
+            <div class="bg-surface rounded-3xl p-8 soft-shadow border border-[#FCE7F3] text-center space-y-6">
+                <h3 class="font-headline text-2xl font-bold text-primary">Medios de Pago</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col items-center p-4 bg-[#FDF2F8] rounded-2xl border border-outline-variant">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-1">payments</span>
+                        <span class="font-body text-xs font-bold text-on-surface">Efectivo</span>
+                    </div>
+                    <div class="flex flex-col items-center p-4 bg-[#FDF2F8] rounded-2xl border border-outline-variant">
+                        <span class="material-symbols-outlined text-3xl text-primary mb-1">qr_code_scanner</span>
+                        <span class="font-body text-xs font-bold text-on-surface">Yape / Plin</span>
+                    </div>
+                    <div class="col-span-2 flex flex-col items-center p-4 bg-[#FDF2F8] rounded-2xl border border-outline-variant">
+                        <span class="material-symbols-outlined text-3xl text-tertiary mb-1">credit_card</span>
+                        <span class="font-body text-xs font-bold text-on-surface">Tarjeta (Crédito/Débito)</span>
+                        <span class="text-[11px] text-on-surface-variant mt-0.5">(Con un 4% de recargo)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-surface rounded-3xl overflow-hidden soft-shadow border border-[#FCE7F3]" id="ubicacion">
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-primary mb-1 flex items-center gap-2">
+                        <span class="material-symbols-outlined">location_on</span>
+                        <span>Nuestra Ubicación</span>
+                    </h3>
+                    <p class="font-body text-xs text-on-surface-variant">Jr. Zeus 851, Los Olivos (Al costado de la Municipalidad)</p>
+                </div>
+                <div class="w-full h-56 bg-surface-container-low relative">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.766155660851!2d-77.07345682494537!3d-11.989798488243308!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105cf2cb6e026cd%3A0xa61fa25d30f3a61f!2sJr.%20Zeus%20851%2C%20Los%20Olivos%2015304!5e0!3m2!1ses-419!2spe!4v1700000000000!5m2!1ses-419!2spe" 
+                        class="w-full h-full border-0" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-surface border-t border-outline-variant/60 py-12 px-6 md:px-12 w-full mt-auto">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left items-start">
+        <div class="space-y-3 md:col-span-1">
+            <div class="flex items-center justify-center md:justify-start gap-3">
+                <div class="w-16 h-16 rounded-full overflow-hidden flex items-center justify-center bg-primary-fixed border border-primary/20 shrink-0">
+                    <img src="img/logo.jpg" alt="Queen Nail Logo" class="w-full h-full object-cover" />
+                </div>
+                <span class="font-headline font-bold text-2xl text-primary leading-none">Queen Nail</span>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+                Salón de Uñas en Los Olivos. Especialistas en Acrílicas, Soft Gel, Base Rubber y Pedicure Spa.
+            </p>
+        </div>
+
+        <div class="space-y-2 text-xs text-on-surface-variant">
+            <h4 class="font-bold text-primary text-sm uppercase tracking-wider">Navegación</h4>
+            <ul class="space-y-1.5">
+                <li><a href="#inicio" class="hover:text-primary transition-colors">Inicio</a></li>
+                <li><a href="#servicios" class="hover:text-primary transition-colors">Servicios</a></li>
+                <li><a href="#galeria" class="hover:text-primary transition-colors">Galería</a></li>
+                <li><a href="#reserva" class="hover:text-primary transition-colors">Pasos de Reserva</a></li>
+            </ul>
+        </div>
+
+        <div class="space-y-2 text-xs text-on-surface-variant">
+            <h4 class="font-bold text-primary text-sm uppercase tracking-wider">Contacto & Citas</h4>
+            <p><strong>Ubicación:</strong> Jr. Zeus 851, Los Olivos.</p>
+            <p><strong>Atención:</strong> Con cita previa.</p>
+            <p><strong>Teléfono:</strong> +51 933 778 722</p>
+        </div>
+
+        <div class="space-y-3">
+            <h4 class="font-bold text-primary text-sm uppercase tracking-wider">Síguenos</h4>
+            <div class="flex items-center justify-center md:justify-start gap-3 pt-1">
+                <a href="https://www.instagram.com/queennail2025" target="_blank" aria-label="Instagram" class="w-9 h-9 rounded-full bg-primary-fixed hover:bg-primary hover:text-white transition-all flex items-center justify-center text-primary shadow-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/QUEENNAIL26?locale=es_LA" target="_blank" aria-label="Facebook" class="w-9 h-9 rounded-full bg-primary-fixed hover:bg-primary hover:text-white transition-all flex items-center justify-center text-primary shadow-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 3.657 10.93 9 11.82V15.47H6.438v-3.397H9v-2.583c0-2.532 1.492-3.926 3.824-3.926 1.116 0 2.285.2 2.285.2v2.51h-1.288c-1.256 0-1.649.78-1.649 1.58v1.921h2.825l-.45 3.397h-2.375v8.423c5.343-.89 9-5.83 9-11.82z"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@queennail2025" target="_blank" aria-label="TikTok" class="w-9 h-9 rounded-full bg-primary-fixed hover:bg-primary hover:text-white transition-all flex items-center justify-center text-primary shadow-sm">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.98-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.57-1.31 1.54-1.28 2.54.01.81.42 1.59 1.08 2.03.88.58 2.05.62 2.97.12.89-.47 1.43-1.42 1.45-2.43.02-4.28.01-8.56.01-12.84z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-8 mt-8 border-t border-outline-variant text-center text-xs text-on-surface-variant">
+        © 2026 Queen Nail. Todos los derechos reservados. Jr. Zeus 851, Los Olivos.
+    </div>
+</footer>
+
+<!-- AOS JS & Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 800,
+                once: true,
+                easing: 'ease-out-sine'
+            });
+        }
+
+        // Lógica de toggle para Menú Móvil con cambio de SVG
+        const menuBtn = document.getElementById('menu-btn');
+        const menuSvg = document.getElementById('menu-svg');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const svgMenu = '<path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>';
+        const svgClose = '<path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>';
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+                menuSvg.innerHTML = svgClose;
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuSvg.innerHTML = svgMenu;
+            }
+        }
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+            }));
+        }
+
+        // Lógica de Filtros de la Galería
+        const filterBtns = document.querySelectorAll('#gallery-filters .filter-btn');
+        const galleryCards = document.querySelectorAll('#gallery-items .gallery-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-primary', 'text-white');
+                    b.classList.add('bg-surface', 'text-primary');
+                });
+
+                btn.classList.add('active', 'bg-primary', 'text-white');
+                btn.classList.remove('bg-surface', 'text-primary');
+
+                const filter = btn.getAttribute('data-filter');
+
+                galleryCards.forEach(card => {
+                    if (filter === 'all' || card.classList.contains(filter)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
